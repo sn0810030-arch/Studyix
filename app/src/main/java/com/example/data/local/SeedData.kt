@@ -1,0 +1,566 @@
+package com.example.data.local
+
+import com.example.data.model.ChallengeEntity
+import com.example.data.model.ChatThreadEntity
+import com.example.data.model.CommentEntity
+import com.example.data.model.MessageEntity
+import com.example.data.model.NotificationEntity
+import com.example.data.model.PollEntity
+import com.example.data.model.PollVoteEntity
+import com.example.data.model.PostEntity
+import com.example.data.model.SquadEntity
+import com.example.data.model.SquadMemberEntity
+import com.example.data.model.StoryEntity
+import com.example.data.model.UserAccount
+
+data class QuizQuestion(
+    val id: String,
+    val category: String,
+    val prompt: String,
+    val options: List<String>,
+    val correctIndex: Int,
+)
+
+object SeedData {
+    private val now get() = System.currentTimeMillis()
+    private const val MIN = 60_000L
+    private const val HOUR = 3_600_000L
+
+    val quizQuestions = listOf(
+        QuizQuestion(
+            id = "q1",
+            category = "Tech & Gaming",
+            prompt = "Which year was the very first game console, the Magnavox Odyssey, released?",
+            options = listOf("1968", "1972", "1977", "1981"),
+            correctIndex = 1,
+        ),
+        QuizQuestion(
+            id = "q2",
+            category = "Music & Culture",
+            prompt = "What BPM range is most classic synthwave music built around?",
+            options = listOf("60–75 BPM", "80–118 BPM", "140–160 BPM", "175–190 BPM"),
+            correctIndex = 1,
+        ),
+        QuizQuestion(
+            id = "q3",
+            category = "Space & Science",
+            prompt = "Which planet in our solar system rotates on its side at ~98 degrees?",
+            options = listOf("Neptune", "Saturn", "Uranus", "Venus"),
+            correctIndex = 2,
+        ),
+        QuizQuestion(
+            id = "q4",
+            category = "Cinema",
+            prompt = "Which studio produced the animated anthology 'Love, Death & Robots'?",
+            options = listOf("Blur Studio", "Laika", "Pixar", "Ghibli"),
+            correctIndex = 0,
+        ),
+        QuizQuestion(
+            id = "q5",
+            category = "SquadX Trivia",
+            prompt = "What color model powers vibrant neon OLED displays on smartphones?",
+            options = listOf("CMYK", "RGB", "HSL", "YUV"),
+            correctIndex = 1,
+        ),
+    )
+
+    val truths = listOf(
+        "What is the most chaotic group chat name you have ever been part of?",
+        "Which song on your playlist would surprise your squad the most?",
+        "Have you ever muted a squad chat and blamed it on bad Wi-Fi?",
+        "What is your most unpopular gaming or movie opinion?",
+        "Who in your circle takes the longest to reply to a simple question?",
+        "What is a creative project you secretly want to launch this year?",
+    )
+
+    val dares = listOf(
+        "Send a 5-second voice hype intro to your favorite squad chat!",
+        "Change your bio to something absurdly dramatic for the next 2 hours.",
+        "Start a brand-new poll in SquadX asking a ridiculous food debate.",
+        "Drop your last photo-picker meme or rooftop shot in the feed.",
+        "Compliment three squad members with completely different emojis.",
+        "Host a quick 3-round quiz challenge for the group leaderboard.",
+    )
+
+    val votingMatchups = listOf(
+        "Late-Night Ramen" to "Midnight Pizza",
+        "Rank Push till 3 AM" to "Co-op Story Mode",
+        "Dark Mode Forever" to "Adaptive Neon Theme",
+        "Voice Hangout" to "Text Banter Only",
+        "Rooftop Synth Set" to "Underground Club Bass",
+    )
+
+    fun users(): List<UserAccount> = listOf(
+        UserAccount(
+            id = "u_aria",
+            username = "aria.nova",
+            displayName = "Aria Nova",
+            email = "aria@squadx.local",
+            bio = "Esports strategist, midnight synth collector & neon UI nerd.",
+            accentHex = 0xFFA855F7,
+            online = true,
+            points = 2480,
+            createdAt = now - 70 * HOUR,
+        ),
+        UserAccount(
+            id = "u_kai",
+            username = "kai_pulse",
+            displayName = "Kai Vance",
+            email = "kai@squadx.local",
+            bio = "Music producer chasing 100 BPM analog magic. Hosting live sessions Fridays.",
+            accentHex = 0xFF00E5FF,
+            online = true,
+            points = 2190,
+            createdAt = now - 60 * HOUR,
+        ),
+        UserAccount(
+            id = "u_zoya",
+            username = "zoya.dev",
+            displayName = "Zoya Patel",
+            email = "zoya@squadx.local",
+            bio = "Building mobile apps, snapping rooftop skylines & winning squad trivia.",
+            accentHex = 0xFFEC4899,
+            online = false,
+            points = 1940,
+            createdAt = now - 52 * HOUR,
+        ),
+        UserAccount(
+            id = "u_dev",
+            username = "devon_rx",
+            displayName = "Devon Brooks",
+            email = "devon@squadx.local",
+            bio = "Competitive shooter captain & community mod. Always down for Truth or Dare.",
+            accentHex = 0xFF38BDF8,
+            online = true,
+            points = 1710,
+            createdAt = now - 40 * HOUR,
+        ),
+        UserAccount(
+            id = "u_mira",
+            username = "mira.waves",
+            displayName = "Mira Sen",
+            email = "mira@squadx.local",
+            bio = "Visual artist, film junkie & poll enthusiast.",
+            accentHex = 0xFFFBBF24,
+            online = true,
+            points = 1560,
+            createdAt = now - 35 * HOUR,
+        ),
+    )
+
+    fun squads(): List<SquadEntity> = listOf(
+        SquadEntity(
+            id = "sq_cyber",
+            name = "NightShift Gamers",
+            handle = "nightshift",
+            description = "Late-night ranked lobbies, clip reviews, weekly tournaments & voice comms.",
+            category = "Gaming",
+            coverKey = "gaming",
+            privateSquad = false,
+            inviteCode = "SQX-NIGHT-7X9K",
+            creatorId = "u_aria",
+            memberCount = 128,
+            accentHex = 0xFFA855F7,
+            createdAt = now - 10 * 24 * HOUR,
+        ),
+        SquadEntity(
+            id = "sq_synth",
+            name = "Synthwave Lounge",
+            handle = "synthlounge",
+            description = "Producers, beatmakers, and midnight listeners swapping stems & live sets.",
+            category = "Music",
+            coverKey = "music",
+            privateSquad = false,
+            inviteCode = "SQX-SYNTH-4M2P",
+            creatorId = "u_kai",
+            memberCount = 86,
+            accentHex = 0xFF00E5FF,
+            createdAt = now - 8 * 24 * HOUR,
+        ),
+        SquadEntity(
+            id = "sq_creators",
+            name = "Skyline Creators",
+            handle = "skyline",
+            description = "Designers, indie devs, photographers & weekend rooftop meetups.",
+            category = "Creators",
+            coverKey = "creators",
+            privateSquad = false,
+            inviteCode = "SQX-SKYLN-9Q3B",
+            creatorId = "u_zoya",
+            memberCount = 64,
+            accentHex = 0xFFEC4899,
+            createdAt = now - 6 * 24 * HOUR,
+        ),
+        SquadEntity(
+            id = "sq_vip",
+            name = "ZeroGravity Inner Circle",
+            handle = "zerog_vip",
+            description = "Invite-only squad for core moderators, beta testers & game night hosts.",
+            category = "Community",
+            coverKey = "hero",
+            privateSquad = true,
+            inviteCode = "SQX-ZEROG-8V5L",
+            creatorId = "u_aria",
+            memberCount = 18,
+            accentHex = 0xFF8B5CF6,
+            createdAt = now - 3 * 24 * HOUR,
+        ),
+    )
+
+    fun memberships(): List<SquadMemberEntity> = listOf(
+        SquadMemberEntity("sq_cyber", "u_aria", "ADMIN"),
+        SquadMemberEntity("sq_cyber", "u_dev", "MODERATOR"),
+        SquadMemberEntity("sq_cyber", "u_kai", "MEMBER"),
+        SquadMemberEntity("sq_synth", "u_kai", "ADMIN"),
+        SquadMemberEntity("sq_synth", "u_mira", "MODERATOR"),
+        SquadMemberEntity("sq_synth", "u_aria", "MEMBER"),
+        SquadMemberEntity("sq_creators", "u_zoya", "ADMIN"),
+        SquadMemberEntity("sq_creators", "u_mira", "MEMBER"),
+        SquadMemberEntity("sq_vip", "u_aria", "ADMIN"),
+        SquadMemberEntity("sq_vip", "u_zoya", "MODERATOR"),
+    )
+
+    fun threads(): List<ChatThreadEntity> = listOf(
+        ChatThreadEntity(
+            id = "th_cyber",
+            groupChat = true,
+            squadId = "sq_cyber",
+            title = "NightShift Gamers",
+            subtitle = "4 online · Squad chat",
+            peerUserId = null,
+            coverKey = "gaming",
+            accentHex = 0xFFA855F7,
+            lastMessage = "Devon: Drop your squad loadouts before 10 PM!",
+            lastMessageAt = now - 6 * MIN,
+            unreadCount = 3,
+        ),
+        ChatThreadEntity(
+            id = "th_synth",
+            groupChat = true,
+            squadId = "sq_synth",
+            title = "Synthwave Lounge",
+            subtitle = "3 online · Audio lounge active",
+            peerUserId = null,
+            coverKey = "music",
+            accentHex = 0xFF00E5FF,
+            lastMessage = "Kai: Just bounced a new 104 BPM neon bassline",
+            lastMessageAt = now - 28 * MIN,
+            unreadCount = 1,
+        ),
+        ChatThreadEntity(
+            id = "th_dm_aria",
+            groupChat = false,
+            squadId = null,
+            title = "Aria Nova",
+            subtitle = "@aria.nova · Online",
+            peerUserId = "u_aria",
+            coverKey = null,
+            accentHex = 0xFFA855F7,
+            lastMessage = "You crushed round 3 of the trivia quiz!",
+            lastMessageAt = now - 2 * HOUR,
+            unreadCount = 0,
+        ),
+        ChatThreadEntity(
+            id = "th_dm_kai",
+            groupChat = false,
+            squadId = null,
+            title = "Kai Vance",
+            subtitle = "@kai_pulse · Online",
+            peerUserId = "u_kai",
+            coverKey = null,
+            accentHex = 0xFF00E5FF,
+            lastMessage = "Voice note · 0:14",
+            lastMessageAt = now - 5 * HOUR,
+            unreadCount = 0,
+        ),
+    )
+
+    fun messages(): List<MessageEntity> = listOf(
+        MessageEntity(
+            id = "m1",
+            threadId = "th_cyber",
+            senderId = "u_aria",
+            senderName = "Aria Nova",
+            text = "Welcome to the Friday bracket! Vote in tonight's map poll before we queue up.",
+            reactionsRaw = "🔥:u_dev|u_kai;💜:u_mira",
+            createdAt = now - 42 * MIN,
+        ),
+        MessageEntity(
+            id = "m2",
+            threadId = "th_cyber",
+            senderId = "u_kai",
+            senderName = "Kai Vance",
+            text = "Sharing the setup lighting vibe before match 1.",
+            messageType = "IMAGE",
+            mediaUri = "res://gaming",
+            reactionsRaw = "⚡:u_aria|u_dev",
+            createdAt = now - 31 * MIN,
+        ),
+        MessageEntity(
+            id = "m3",
+            threadId = "th_cyber",
+            senderId = "u_dev",
+            senderName = "Devon Brooks",
+            text = "Drop your squad loadouts before 10 PM!",
+            replyToId = "m1",
+            replyPreview = "Aria Nova: Welcome to the Friday bracket!...",
+            reactionsRaw = "👍:u_aria",
+            createdAt = now - 6 * MIN,
+        ),
+        MessageEntity(
+            id = "m4",
+            threadId = "th_synth",
+            senderId = "u_kai",
+            senderName = "Kai Vance",
+            text = "Just bounced a new 104 BPM neon bassline",
+            messageType = "VOICE",
+            voiceDurationSec = 18,
+            reactionsRaw = "🎧:u_aria|u_mira",
+            createdAt = now - 28 * MIN,
+        ),
+        MessageEntity(
+            id = "m5",
+            threadId = "th_dm_aria",
+            senderId = "u_aria",
+            senderName = "Aria Nova",
+            text = "You crushed round 3 of the trivia quiz! Ready for a rematch tonight?",
+            reactionsRaw = "😄:u_dev",
+            createdAt = now - 2 * HOUR,
+        ),
+        MessageEntity(
+            id = "m6",
+            threadId = "th_dm_kai",
+            senderId = "u_kai",
+            senderName = "Kai Vance",
+            text = "Quick synth preview from the studio session",
+            messageType = "VOICE",
+            voiceDurationSec = 14,
+            createdAt = now - 5 * HOUR,
+        ),
+    )
+
+    fun stories(): List<StoryEntity> = listOf(
+        StoryEntity(
+            id = "st_1",
+            authorId = "u_aria",
+            authorName = "Aria Nova",
+            authorHandle = "@aria.nova",
+            caption = "Finalizing bracket lobbies for tonight's NightShift Cup!",
+            coverKey = "gaming",
+            accentHex = 0xFFA855F7,
+            createdAt = now - 35 * MIN,
+        ),
+        StoryEntity(
+            id = "st_2",
+            authorId = "u_kai",
+            authorName = "Kai Vance",
+            authorHandle = "@kai_pulse",
+            caption = "Late-night analog synth check over the city skyline.",
+            coverKey = "music",
+            accentHex = 0xFF00E5FF,
+            createdAt = now - 2 * HOUR,
+        ),
+        StoryEntity(
+            id = "st_3",
+            authorId = "u_zoya",
+            authorName = "Zoya Patel",
+            authorHandle = "@zoya.dev",
+            caption = "Skyline Creators meetup just hit peak golden-hour glow.",
+            coverKey = "creators",
+            accentHex = 0xFFEC4899,
+            createdAt = now - 4 * HOUR,
+        ),
+        StoryEntity(
+            id = "st_4",
+            authorId = "u_mira",
+            authorName = "Mira Sen",
+            authorHandle = "@mira.waves",
+            caption = "Experimenting with glassmorphism shards for SquadX v1.0.",
+            coverKey = "hero",
+            accentHex = 0xFF38BDF8,
+            createdAt = now - 6 * HOUR,
+        ),
+    )
+
+    fun posts(): List<PostEntity> = listOf(
+        PostEntity(
+            id = "p1",
+            authorId = "u_aria",
+            authorName = "Aria Nova",
+            authorHandle = "@aria.nova",
+            squadId = "sq_cyber",
+            squadName = "NightShift Gamers",
+            content = "Just wrapped up the desk glow overhaul for Friday's squad tournament. Who's locking in for the 9 PM voice lounge?",
+            coverKey = "gaming",
+            likesCount = 142,
+            commentsCount = 2,
+            sharesCount = 18,
+            createdAt = now - 24 * MIN,
+        ),
+        PostEntity(
+            id = "p2",
+            authorId = "u_kai",
+            authorName = "Kai Vance",
+            authorHandle = "@kai_pulse",
+            squadId = "sq_synth",
+            squadName = "Synthwave Lounge",
+            content = "Recorded a 40-minute midnight mix using live hardware filters. Drop your favorite track mood below so I can queue the next set.",
+            coverKey = "music",
+            likesCount = 98,
+            commentsCount = 1,
+            sharesCount = 11,
+            createdAt = now - 2 * HOUR,
+        ),
+        PostEntity(
+            id = "p3",
+            authorId = "u_zoya",
+            authorName = "Zoya Patel",
+            authorHandle = "@zoya.dev",
+            squadId = "sq_creators",
+            squadName = "Skyline Creators",
+            content = "Nothing beats a rooftop brainstorm with the whole creator squad. Glass rails, purple neon, and way too many wild app ideas.",
+            coverKey = "creators",
+            likesCount = 215,
+            commentsCount = 1,
+            sharesCount = 29,
+            createdAt = now - 5 * HOUR,
+        ),
+    )
+
+    fun comments(): List<CommentEntity> = listOf(
+        CommentEntity("c1", "p1", "u_dev", "Devon Brooks", "@devon_rx", "Count me in! Bringing the full support loadout.", now - 19 * MIN),
+        CommentEntity("c2", "p1", "u_mira", "Mira Sen", "@mira.waves", "That purple/cyan rim lighting is pure fire.", now - 12 * MIN),
+        CommentEntity("c3", "p2", "u_aria", "Aria Nova", "@aria.nova", "High-energy cyberpunk drive vibes please!", now - 90 * MIN),
+        CommentEntity("c4", "p3", "u_kai", "Kai Vance", "@kai_pulse", "Need to bring the portable synth next weekend.", now - 3 * HOUR),
+    )
+
+    fun polls(): List<PollEntity> = listOf(
+        PollEntity(
+            id = "poll_1",
+            squadId = "sq_cyber",
+            squadName = "NightShift Gamers",
+            authorId = "u_aria",
+            authorName = "Aria Nova",
+            question = "Which game mode for tonight's SquadX Cup?",
+            optionsPipe = "5v5 Tactical Ranked|Speed Trivia Knockout|Custom Arena Chaos|Co-op Survival",
+            anonymous = false,
+            multipleChoice = false,
+            createdAt = now - 45 * MIN,
+        ),
+        PollEntity(
+            id = "poll_2",
+            squadId = "sq_synth",
+            squadName = "Synthwave Lounge",
+            authorId = "u_kai",
+            authorName = "Kai Vance",
+            question = "Pick themes for Saturday's live audio lounge (multi-select):",
+            optionsPipe = "Neon Synthwave|Lo-Fi Rain Beats|Cyberpunk Bass|Ambient Space",
+            anonymous = true,
+            multipleChoice = true,
+            createdAt = now - 3 * HOUR,
+        ),
+    )
+
+    fun pollVotes(): List<PollVoteEntity> = listOf(
+        PollVoteEntity("poll_1", "u_aria", 0),
+        PollVoteEntity("poll_1", "u_dev", 0),
+        PollVoteEntity("poll_1", "u_kai", 1),
+        PollVoteEntity("poll_1", "u_mira", 2),
+        PollVoteEntity("poll_1", "u_zoya", 1),
+        PollVoteEntity("poll_2", "u_kai", 0),
+        PollVoteEntity("poll_2", "u_aria", 0),
+        PollVoteEntity("poll_2", "u_aria", 2),
+        PollVoteEntity("poll_2", "u_mira", 1),
+        PollVoteEntity("poll_2", "u_zoya", 3),
+    )
+
+    fun challenges(): List<ChallengeEntity> = listOf(
+        ChallengeEntity(
+            id = "ch_1",
+            title = "7-Day Squad Streak",
+            category = "Social",
+            description = "Send a message, react to a post, or vote in a poll every day with your squad.",
+            rewardPoints = 250,
+            participantsCount = 412,
+            joinedByMe = true,
+            progressPercent = 43,
+            accentHex = 0xFFA855F7,
+        ),
+        ChallengeEntity(
+            id = "ch_2",
+            title = "Quiz Master Sprint",
+            category = "Trivia",
+            description = "Score 4 out of 5 or better in the SquadX Entertainment Quiz arena.",
+            rewardPoints = 180,
+            participantsCount = 289,
+            joinedByMe = false,
+            progressPercent = 0,
+            accentHex = 0xFF00E5FF,
+        ),
+        ChallengeEntity(
+            id = "ch_3",
+            title = "Midnight Voice Jam",
+            category = "Audio",
+            description = "Join a squad audio lounge or share a voice note update with friends.",
+            rewardPoints = 150,
+            participantsCount = 176,
+            joinedByMe = false,
+            progressPercent = 0,
+            accentHex = 0xFFEC4899,
+        ),
+        ChallengeEntity(
+            id = "ch_4",
+            title = "Creator Spotlight",
+            category = "Media",
+            description = "Publish a photo post or story highlighting your creative setup.",
+            rewardPoints = 200,
+            participantsCount = 231,
+            joinedByMe = false,
+            progressPercent = 0,
+            accentHex = 0xFFFBBF24,
+        ),
+    )
+
+    fun notifications(recipientId: String): List<NotificationEntity> = listOf(
+        NotificationEntity(
+            id = "n_1",
+            recipientId = recipientId,
+            type = "INVITE",
+            title = "Squad Invitation",
+            body = "Aria Nova invited you to check out NightShift Gamers bracket chat.",
+            targetId = "sq_cyber",
+            read = false,
+            createdAt = now - 15 * MIN,
+        ),
+        NotificationEntity(
+            id = "n_2",
+            recipientId = recipientId,
+            type = "MENTION",
+            title = "@mentioned in NightShift Gamers",
+            body = "Devon Brooks mentioned you: \"Drop your squad loadouts before 10 PM!\"",
+            targetId = "th_cyber",
+            read = false,
+            createdAt = now - 38 * MIN,
+        ),
+        NotificationEntity(
+            id = "n_3",
+            recipientId = recipientId,
+            type = "POLL",
+            title = "Live Poll Ending Soon",
+            body = "5 votes in \"Which game mode for tonight's SquadX Cup?\" — cast yours now!",
+            targetId = "poll_1",
+            read = true,
+            createdAt = now - 2 * HOUR,
+        ),
+        NotificationEntity(
+            id = "n_4",
+            recipientId = recipientId,
+            type = "SYSTEM",
+            title = "Welcome to SquadX v1.0",
+            body = "Powered by Subham Nayak. Create squads, share QR invites & climb the leaderboard.",
+            targetId = null,
+            read = true,
+            createdAt = now - 6 * HOUR,
+        ),
+    )
+}

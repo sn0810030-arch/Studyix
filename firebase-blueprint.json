@@ -1,0 +1,322 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Private user account, PII email, and preferences stored strictly under owner UID.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID matching document ID." },
+        "username": { "type": "string", "description": "Unique lowercase handle." },
+        "displayName": { "type": "string", "description": "Display name." },
+        "email": { "type": "string", "description": "User email from Google Sign-In (PII, owner-only)." },
+        "bio": { "type": "string", "description": "Short user bio." },
+        "avatarUri": { "type": "string", "description": "Optional avatar photo URL or URI." },
+        "accentHex": { "type": "integer", "description": "ARGB color accent integer." },
+        "online": { "type": "boolean", "description": "Online presence flag." },
+        "points": { "type": "integer", "description": "Community XP score." },
+        "accountPrivate": { "type": "boolean" },
+        "showOnlineStatus": { "type": "boolean" },
+        "allowDmsFromStrangers": { "type": "boolean" },
+        "notifyMessages": { "type": "boolean" },
+        "notifyInvites": { "type": "boolean" },
+        "notifyMentions": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Client writes FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Client writes FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "username", "displayName", "email", "createdAt", "updatedAt"]
+    },
+    "PublicProfile": {
+      "title": "PublicProfile",
+      "description": "Non-PII public directory profile used for discovery, leaderboard, and mentions.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "username": { "type": "string" },
+        "displayName": { "type": "string" },
+        "bio": { "type": "string" },
+        "avatarUri": { "type": "string" },
+        "accentHex": { "type": "integer" },
+        "online": { "type": "boolean" },
+        "points": { "type": "integer" },
+        "visibility": { "type": "string", "enum": ["PUBLIC"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "username", "displayName", "visibility", "createdAt", "updatedAt"]
+    },
+    "FollowRelation": {
+      "title": "FollowRelation",
+      "description": "User-scoped follow edge.",
+      "type": "object",
+      "properties": {
+        "targetUserId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["targetUserId", "createdAt"]
+    },
+    "BlockedUser": {
+      "title": "BlockedUser",
+      "description": "User-scoped block list entry.",
+      "type": "object",
+      "properties": {
+        "blockedUserId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["blockedUserId", "createdAt"]
+    },
+    "UserReport": {
+      "title": "UserReport",
+      "description": "Moderation report submitted by a user.",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string" },
+        "targetUserId": { "type": "string" },
+        "targetName": { "type": "string" },
+        "reason": { "type": "string" },
+        "details": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterId", "targetUserId", "targetName", "reason", "createdAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "In-app notification entry under owner UID.",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["MESSAGE", "INVITE", "MENTION", "LIKE", "POLL", "SYSTEM"] },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "targetId": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["type", "title", "body", "read", "createdAt"]
+    },
+    "ChallengeProgress": {
+      "title": "ChallengeProgress",
+      "description": "Per-user challenge participation and progress.",
+      "type": "object",
+      "properties": {
+        "challengeId": { "type": "string" },
+        "joined": { "type": "boolean" },
+        "progressPercent": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["challengeId", "joined", "progressPercent", "updatedAt"]
+    },
+    "Squad": {
+      "title": "Squad",
+      "description": "Public or private community squad with roles and invite code.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "handle": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string" },
+        "coverKey": { "type": "string" },
+        "privateSquad": { "type": "boolean" },
+        "inviteCode": { "type": "string" },
+        "creatorId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "modUids": { "type": "array" },
+        "memberCount": { "type": "integer" },
+        "accentHex": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "handle", "description", "category", "privateSquad", "inviteCode", "creatorId", "memberUids", "memberCount", "createdAt", "updatedAt"]
+    },
+    "ChatThread": {
+      "title": "ChatThread",
+      "description": "Squad group chat or direct message thread scoped by participantUids.",
+      "type": "object",
+      "properties": {
+        "groupChat": { "type": "boolean" },
+        "squadId": { "type": "string" },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "peerUserId": { "type": "string" },
+        "coverKey": { "type": "string" },
+        "accentHex": { "type": "integer" },
+        "participantUids": { "type": "array" },
+        "lastMessage": { "type": "string" },
+        "lastMessageAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["groupChat", "title", "participantUids", "lastMessage", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Message inside a chat thread with denormalized participantUids.",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "text": { "type": "string" },
+        "messageType": { "type": "string", "enum": ["TEXT", "IMAGE", "VOICE", "POLL", "SYSTEM"] },
+        "mediaUri": { "type": "string" },
+        "voiceDurationSec": { "type": "integer" },
+        "replyToId": { "type": "string" },
+        "replyPreview": { "type": "string" },
+        "forwardedFrom": { "type": "string" },
+        "reactionsRaw": { "type": "string" },
+        "participantUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderId", "senderName", "text", "messageType", "participantUids", "createdAt", "updatedAt"]
+    },
+    "Story": {
+      "title": "Story",
+      "description": "Ephemeral social story visible to authenticated community members.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorHandle": { "type": "string" },
+        "caption": { "type": "string" },
+        "mediaUri": { "type": "string" },
+        "coverKey": { "type": "string" },
+        "accentHex": { "type": "integer" },
+        "viewedByUids": { "type": "array" },
+        "visibility": { "type": "string", "enum": ["PUBLIC"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "authorHandle", "caption", "visibility", "createdAt", "updatedAt"]
+    },
+    "Post": {
+      "title": "Post",
+      "description": "Social feed post with likes, comments counter, and shares counter.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorHandle": { "type": "string" },
+        "authorAvatarUri": { "type": "string" },
+        "squadId": { "type": "string" },
+        "squadName": { "type": "string" },
+        "content": { "type": "string" },
+        "mediaUri": { "type": "string" },
+        "coverKey": { "type": "string" },
+        "likedByUids": { "type": "array" },
+        "likesCount": { "type": "integer" },
+        "commentsCount": { "type": "integer" },
+        "sharesCount": { "type": "integer" },
+        "visibility": { "type": "string", "enum": ["PUBLIC"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "authorHandle", "content", "likesCount", "commentsCount", "sharesCount", "visibility", "createdAt", "updatedAt"]
+    },
+    "Comment": {
+      "title": "Comment",
+      "description": "Comment on a social feed post.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorHandle": { "type": "string" },
+        "text": { "type": "string" },
+        "visibility": { "type": "string", "enum": ["PUBLIC"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "authorHandle", "text", "visibility", "createdAt"]
+    },
+    "Poll": {
+      "title": "Poll",
+      "description": "Live squad poll supporting anonymous and multiple-choice voting.",
+      "type": "object",
+      "properties": {
+        "squadId": { "type": "string" },
+        "squadName": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "question": { "type": "string" },
+        "optionsPipe": { "type": "string" },
+        "anonymous": { "type": "boolean" },
+        "multipleChoice": { "type": "boolean" },
+        "visibility": { "type": "string", "enum": ["PUBLIC"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["squadName", "authorId", "authorName", "question", "optionsPipe", "anonymous", "multipleChoice", "visibility", "createdAt", "updatedAt"]
+    },
+    "PollVote": {
+      "title": "PollVote",
+      "description": "Individual vote document under a poll.",
+      "type": "object",
+      "properties": {
+        "pollId": { "type": "string" },
+        "voterId": { "type": "string" },
+        "optionIndex": { "type": "integer" },
+        "visibility": { "type": "string", "enum": ["PUBLIC"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["pollId", "voterId", "optionIndex", "visibility", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Owner-only private user account and settings."
+    },
+    "/users/{userId}/follows/{targetUserId}": {
+      "schema": { "$ref": "#/entities/FollowRelation" },
+      "description": "Owner-only following relationships."
+    },
+    "/users/{userId}/blocked/{targetUserId}": {
+      "schema": { "$ref": "#/entities/BlockedUser" },
+      "description": "Owner-only blocked users."
+    },
+    "/users/{userId}/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/UserReport" },
+      "description": "Owner-only submitted moderation reports."
+    },
+    "/users/{userId}/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "Owner-only in-app notifications."
+    },
+    "/users/{userId}/challenge_progress/{challengeId}": {
+      "schema": { "$ref": "#/entities/ChallengeProgress" },
+      "description": "Owner-only challenge progress."
+    },
+    "/public_profiles/{userId}": {
+      "schema": { "$ref": "#/entities/PublicProfile" },
+      "description": "Public non-PII profile directory and leaderboard."
+    },
+    "/squads/{squadId}": {
+      "schema": { "$ref": "#/entities/Squad" },
+      "description": "Community squads."
+    },
+    "/threads/{threadId}": {
+      "schema": { "$ref": "#/entities/ChatThread" },
+      "description": "Group and direct chat threads."
+    },
+    "/threads/{threadId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Chat messages with denormalized participantUids."
+    },
+    "/stories/{storyId}": {
+      "schema": { "$ref": "#/entities/Story" },
+      "description": "Community stories."
+    },
+    "/posts/{postId}": {
+      "schema": { "$ref": "#/entities/Post" },
+      "description": "Social feed posts."
+    },
+    "/posts/{postId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/Comment" },
+      "description": "Post comments."
+    },
+    "/polls/{pollId}": {
+      "schema": { "$ref": "#/entities/Poll" },
+      "description": "Live polls."
+    },
+    "/polls/{pollId}/votes/{voteId}": {
+      "schema": { "$ref": "#/entities/PollVote" },
+      "description": "Votes on polls."
+    }
+  }
+}
