@@ -1,4 +1,5 @@
 <resources>
+    <string name="default_web_client_id">YOUR_WEB_CLIENT_ID</string>
     <string name="app_name">Studyix</string>
     <string name="brand_tagline">Smart study planning, flashcards &amp; focus.</string>
     <string name="developer_branding">Developed by Subham Nayak</string>
