@@ -1,6 +1,6 @@
 {
-  "name": "SquadX",
-  "description": "All-in-one dark neon social platform for squads, real-time group chat, social feed, polls, and group games. Powered by Subham Nayak.",
+  "name": "Studyix",
+  "description": "Smart study planning, flashcards, pomodoro focus timer, collaborative study rooms and AI tutor. Developed by Subham Nayak.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

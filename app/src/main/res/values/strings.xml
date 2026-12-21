@@ -1,11 +1,11 @@
 <resources>
-    <string name="app_name">SquadX</string>
-    <string name="brand_tagline">Where squads connect, play &amp; create.</string>
-    <string name="developer_branding">Powered by Subham Nayak</string>
+    <string name="app_name">Studyix</string>
+    <string name="brand_tagline">Smart study planning, flashcards &amp; focus.</string>
+    <string name="developer_branding">Developed by Subham Nayak</string>
     <string name="app_version">Version 1.0</string>
     <string name="nav_home">Home</string>
-    <string name="nav_squads">Squads</string>
-    <string name="nav_chats">Chats</string>
+    <string name="nav_study">Study</string>
+    <string name="nav_focus">Focus</string>
     <string name="nav_explore">Explore</string>
     <string name="nav_profile">Profile</string>
     <string name="action_sign_in">Sign In</string>
